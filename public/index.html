@@ -4,13 +4,12 @@
 *{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;color:#1e293b}
 a{color:inherit}button{font:inherit;cursor:pointer}
 .infoStrip{margin:18px 0 4px;background:#ecfdf5;border:1px solid #ccfbf1;color:#115e59;border-radius:16px;padding:13px 16px;text-align:center;font-size:14px;font-weight:700}
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e2e8f0}
-.top b{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top b small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0f766e;margin-top:2px}.basketBtn{position:relative;flex:0 0 auto;background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;padding:0}.basketBtn svg{width:22px;height:22px}.basketBadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.top{position:sticky;top:0;z-index:50;background:#1e3a5f;color:#ffffff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #162c48;box-shadow:0 6px 20px rgba(30,58,95,.25)}
+.top b{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top b small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#93c5fd;margin-top:2px}.basketBtn{position:relative;flex:0 0 auto;background:rgba(255,255,255,.14);color:#ffffff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;padding:0}.basketBtn svg{width:22px;height:22px}.basketBadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 .heroWrap{max-width:1180px;margin:16px auto 0;padding:0 12px}
 .hero{border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(6,63,46,.20);border:1px solid #e2e8f0;background:linear-gradient(135deg,#f8fafc 0%,#ecfdf5 55%,#e9f4ee 100%);display:grid;grid-template-columns:1.05fr .95fr}
 .heroCopy{padding:clamp(24px,5vw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#0f766e}
-.heroCopy h1{margin:0;font-size:clamp(30px,5.2vw,54px);line-height:1.05;font-weight:900;letter-spacing:-.025em;color:#065f46}
+.heroCopy h1{margin:0;font-family:'Brush Script MT','Segoe Script','Apple Chancery','Comic Sans MS',cursive;font-size:clamp(25px,6vw,54px);line-height:1.15;font-weight:400;white-space:nowrap;color:#065f46}
 .heroSub{margin:0;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:#1e293b}
 .heroInfo{margin:0;color:#4a6359;font-size:15px;line-height:1.6}
 .waBtn{display:inline-flex;align-items:center;gap:8px;background:#065f46;color:#fff;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:900;box-shadow:0 10px 24px rgba(6,95,70,.30)}
@@ -56,10 +55,9 @@ footer b{color:#5eead4;letter-spacing:.05em}
 <header class="top"><b>Premium Collection Point UK<small>Gift Shop</small></b><button class="basketBtn" id="basketBtn" aria-label="Open basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="basketBadge" id="bCount">0</span></button></header>
 <div class="heroWrap"><section class="hero">
 <div class="heroCopy">
-<span class="eyebrow">Blackburn · Est. for beautiful homes</span>
 <h1>Beautiful gifts for every home</h1>
-<p class="heroSub">Gift Shop — Home Décor · Gifts · Crockery · Kitchenware</p>
-<p class="heroInfo" id="shopInfo">100 Bolton Road, Blackburn BB2 3PZ · WhatsApp 07876 357106</p>
+<p class="heroSub">Gift Shop — Home Decor, Gifts, Crockery and Kitchenware</p>
+<p class="heroInfo" id="shopInfo">100 Bolton Road, Blackburn BB2 3PZ</p>
 <a class="waBtn" href="https://wa.me/447876357106" target="_blank" rel="noopener">💬 WhatsApp 07876 357106</a>
 </div>
 <div class="heroCollage" aria-label="A selection of gifts and crockery from the shop">
@@ -127,7 +125,7 @@ $('checkout').addEventListener('submit',async e=>{e.preventDefault();const msg=$
   basket={};save();render();msg.className='msg ok';msg.innerHTML='Thank you! Order <b>'+esc(j.ref)+'</b> received — total '+fmt(j.total)+'.<br>'+esc(j.message||'');
  }catch(err){msg.className='msg err';msg.textContent=err.message}});
 async function load(){const r=await fetch('/api/products');const j=await r.json();products=j.products;settings=j.settings;stripe=j.stripeEnabled;
- $('shopInfo').textContent=settings.address+' · WhatsApp '+settings.whatsapp;
+ $('shopInfo').textContent=settings.address;
  $('footer').innerHTML=esc(settings.address)+'<br>WhatsApp '+esc(settings.whatsapp); if(settings.freeDeliveryOver)$('infoStrip').textContent='Free delivery over '+fmt(settings.freeDeliveryOver)+' · Collection in Blackburn · WhatsApp '+settings.whatsapp;
  $('payNote').textContent=stripe?'Secure card payment by Stripe at checkout.':'Card payment is being set up — orders can be placed now and paid on collection / as arranged with the shop.';
  render();
