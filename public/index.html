@@ -1,18 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Premium Collection Point UK — Gift Shop</title>
 <style>
-*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#fffdf7;color:#17352b}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:#f8fafc;color:#1e293b}
 a{color:inherit}button{font:inherit;cursor:pointer}
-.announce{background:#c9a24b;color:#063f2e;text-align:center;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px}
-.top{position:sticky;top:0;z-index:50;background:#065f46;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;box-shadow:0 4px 18px rgba(6,63,46,.25)}
-.top b{font-size:15px;letter-spacing:.08em}.basketBtn{background:#c9a24b;color:#063f2e;border:0;border-radius:999px;padding:10px 16px;font-weight:800}
+.infoStrip{margin:18px 0 4px;background:#ecfdf5;border:1px solid #ccfbf1;color:#115e59;border-radius:16px;padding:13px 16px;text-align:center;font-size:14px;font-weight:700}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:#0f172a;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #e2e8f0}
+.top b{font-size:clamp(15px,4.2vw,20px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top b small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0f766e;margin-top:2px}.basketBtn{position:relative;flex:0 0 auto;background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;padding:0}.basketBtn svg{width:22px;height:22px}.basketBadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#0f766e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
 .heroWrap{max-width:1180px;margin:16px auto 0;padding:0 12px}
-.hero{border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(6,63,46,.20);border:1px solid #eadfbe;background:linear-gradient(135deg,#fffdf7 0%,#f7efdb 55%,#e9f4ee 100%);display:grid;grid-template-columns:1.05fr .95fr}
+.hero{border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(6,63,46,.20);border:1px solid #e2e8f0;background:linear-gradient(135deg,#f8fafc 0%,#ecfdf5 55%,#e9f4ee 100%);display:grid;grid-template-columns:1.05fr .95fr}
 .heroCopy{padding:clamp(24px,5vw,52px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#b08a2e}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#0f766e}
 .heroCopy h1{margin:0;font-size:clamp(30px,5.2vw,54px);line-height:1.05;font-weight:900;letter-spacing:-.025em;color:#065f46}
-.heroCopy h1 span{color:#c9a24b}
-.heroSub{margin:0;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:#17352b}
+.heroSub{margin:0;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:#1e293b}
 .heroInfo{margin:0;color:#4a6359;font-size:15px;line-height:1.6}
 .waBtn{display:inline-flex;align-items:center;gap:8px;background:#065f46;color:#fff;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:900;box-shadow:0 10px 24px rgba(6,95,70,.30)}
 .waBtn:active{background:#044c37}
@@ -22,44 +21,43 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:auto;padding:18px 12px 110px}
 .sectionTitle{font-size:20px;font-weight:800;color:#065f46;margin:18px 2px 10px}
 .featured{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}.featured::-webkit-scrollbar{display:none}
-.feat{flex:0 0 168px;background:#fff;border:1px solid #eee3c4;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(6,63,46,.10)}
-.feat img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block}.feat .in{padding:10px}.feat h3{margin:0 0 4px;font-size:14px}
+.feat{flex:0 0 168px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(6,63,46,.10)}
+.feat img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block}.feat .in{padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.feat h3{margin:0;font-size:14px}.feat .price{font-size:16px}.feat .add{margin-top:2px;width:auto;padding:7px 12px;font-size:13px;border-radius:10px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.tools input{flex:1;min-width:0;padding:14px 18px;border-radius:999px;border:2px solid #d9e8df;background:#fff;font-size:16px;outline:none}
-.tools input:focus{border-color:#c9a24b}
+.tools input:focus{border-color:#0f766e}
 .cats{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-.cats button{white-space:nowrap;border-radius:16px;border:2px solid #c9a24b;background:#fdf6df;color:#065f46;padding:12px 18px;font-weight:800;box-shadow:0 4px 12px rgba(201,162,75,.18)}
+.cats button{white-space:nowrap;border-radius:16px;border:2px solid #0f766e;background:#ffffff;color:#065f46;padding:12px 18px;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.08)}
 .cats button.on{background:#065f46;color:#fff;border-color:#065f46}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #eee6cf;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(6,63,46,.10);display:flex;flex-direction:column;transition:transform .15s}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(6,63,46,.10);display:flex;flex-direction:column;transition:transform .15s}
 .card:hover{transform:translateY(-3px)}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f4efe2}.card .in{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
-.card h3{margin:0;font-size:16px;line-height:1.3}.cat{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#b08a2e}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#f1f5f9}.card .in{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{margin:0;font-size:16px;line-height:1.3}.cat{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#0f766e}
 .price{font-size:21px;font-weight:900;color:#065f46}.add{margin-top:auto;background:#065f46;color:#fff;border:0;border-radius:999px;padding:13px;font-weight:800;width:100%}
 .add:active{background:#044c37}
-.view{background:#fff;border:2px solid #c9a24b;color:#065f46;border-radius:999px;padding:10px;width:100%;font-weight:700}
-.drawer{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fffdf7;border-radius:26px 26px 0 0;box-shadow:0 -14px 44px rgba(6,63,46,.35);max-height:92dvh;overflow-y:auto;transform:translateY(105%);transition:transform .25s;padding:20px 16px 30px}
+.view{background:#fff;border:2px solid #0f766e;color:#065f46;border-radius:999px;padding:10px;width:100%;font-weight:700}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#f8fafc;border-radius:26px 26px 0 0;box-shadow:0 -14px 44px rgba(6,63,46,.35);max-height:92dvh;overflow-y:auto;transform:translateY(105%);transition:transform .25s;padding:20px 16px 30px}
 .drawer.open{transform:none}.drawer h2{margin:0 40px 8px 0;color:#065f46}.close{float:right;width:40px;height:40px;border-radius:50%;border:1px solid #d9e8df;background:#eef7f1;color:#065f46;font-size:18px}
-.line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eee6cf}
-.qty button{width:34px;height:34px;border-radius:50%;border:2px solid #c9a24b;background:#fff;color:#065f46;font-weight:800}
+.line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e2e8f0}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid #0f766e;background:#fff;color:#065f46;font-weight:800}
 .form{display:grid;gap:9px;margin-top:14px}
 .form input,.form textarea,.form select{width:100%;padding:13px;border:2px solid #d9e8df;border-radius:14px;font-size:16px;background:#fff}
 .place{background:#065f46;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:900;font-size:17px;width:100%;box-shadow:0 10px 24px rgba(6,95,70,.3)}
 .msg{}.err{color:#b00020}.ok{color:#065f46}
 .modal{position:fixed;inset:0;background:rgba(4,44,32,.6);z-index:70;display:none;align-items:flex-end}.modal.open{display:flex}
-.sheet{background:#fffdf7;width:100%;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px}.sheet img{width:100%;max-height:52dvh;object-fit:cover;border-radius:18px}
+.sheet{background:#f8fafc;width:100%;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px}.sheet img{width:100%;max-height:52dvh;object-fit:cover;border-radius:18px}
 .sheet h2{color:#065f46}
 footer{background:#065f46;color:#fff;text-align:center;padding:30px 14px;line-height:1.7}
-footer b{color:#e8c96a;letter-spacing:.05em}
-.mobileBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none}.mobileBar button{width:100%;background:#c9a24b;color:#063f2e;border:0;border-radius:999px;padding:16px;font-weight:900;box-shadow:0 12px 30px rgba(6,63,46,.35)}
-@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card h3{font-size:14px}.price{font-size:18px}.mobileBar{display:block}.top b{font-size:12px}.feat{flex-basis:142px}}
+footer b{color:#5eead4;letter-spacing:.05em}
+.mobileBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none}.mobileBar button{width:100%;background:#0f766e;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:900;box-shadow:0 12px 30px rgba(6,63,46,.35)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card h3{font-size:14px}.price{font-size:18px}.mobileBar{display:block}.feat{flex-basis:142px}}
 @media(min-width:900px){.drawer{left:auto;width:480px;top:0;bottom:0;border-radius:0;transform:translateX(105%)}.drawer.open{transform:none}.modal{align-items:center;justify-content:center}.sheet{max-width:720px;border-radius:26px}}
 </style></head><body>
-<div class="announce">Free delivery over £75 · Collection in Blackburn · WhatsApp 07876 357106</div>
-<header class="top"><b>PREMIUM COLLECTION POINT UK · GIFT SHOP</b><button class="basketBtn" id="basketBtn">Basket · <span id="bCount">0</span> · <span id="bTotal">£0.00</span></button></header>
+<header class="top"><b>Premium Collection Point UK<small>Gift Shop</small></b><button class="basketBtn" id="basketBtn" aria-label="Open basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="basketBadge" id="bCount">0</span></button></header>
 <div class="heroWrap"><section class="hero">
 <div class="heroCopy">
 <span class="eyebrow">Blackburn · Est. for beautiful homes</span>
-<h1>Premium Collection <span>Point UK</span></h1>
+<h1>Beautiful gifts for every home</h1>
 <p class="heroSub">Gift Shop — Home Décor · Gifts · Crockery · Kitchenware</p>
 <p class="heroInfo" id="shopInfo">100 Bolton Road, Blackburn BB2 3PZ · WhatsApp 07876 357106</p>
 <a class="waBtn" href="https://wa.me/447876357106" target="_blank" rel="noopener">💬 WhatsApp 07876 357106</a>
@@ -72,7 +70,8 @@ footer b{color:#e8c96a;letter-spacing:.05em}
 </div>
 </section></div>
 <main class="wrap">
- <h2 class="sectionTitle">★ Featured pieces</h2><div class="featured" id="featured"></div>
+ <div class="infoStrip" id="infoStrip">Free delivery over £75 · Collection in Blackburn · WhatsApp 07876 357106</div>
+ <h2 class="sectionTitle">Featured pieces</h2><div class="featured" id="featured"></div>
  <h2 class="sectionTitle">Shop by category</h2>
  <div class="tools"><input id="search" type="search" placeholder="Search gifts, crockery, clothing…"></div>
  <nav class="cats" id="cats"></nav>
@@ -108,7 +107,7 @@ function renderFeatured(){const f=products.filter(p=>p.featured);const list=(f.l
 function renderCats(){const cats=['All',...new Set(products.map(p=>p.category))];$('cats').innerHTML=cats.map(c=>'<button class="'+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')}
 function render(){renderFeatured();renderCats();const q=$('search').value.toLowerCase();const list=products.filter(p=>(cat==='All'||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q)));
  $('grid').innerHTML=list.length?list.map(p=>'<article class="card"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"><div class="in"><span class="cat">'+esc(p.category)+'</span><h3>'+esc(p.name)+'</h3><span class="price">'+fmt(p.price)+'</span><button class="view" data-view="'+p.id+'">View</button><button class="add" data-add="'+p.id+'">Add to basket</button></div></article>').join(''):'<p>No products found.</p>';renderBasket()}
-function renderBasket(){const t=totals();$('bCount').textContent=t.count;$('bTotal').textContent=fmt(t.total);$('mTotal').textContent=fmt(t.total);
+function renderBasket(){const t=totals();$('bCount').textContent=t.count;$('mTotal').textContent=fmt(t.total);
  $('lines').innerHTML=t.ls.length?t.ls.map(i=>'<div class="line"><span>'+esc(i.name)+'<br><b>'+fmt(i.price*i.qty)+'</b></span><span class="qty"><button data-dec="'+i.id+'">−</button> '+i.qty+' <button data-inc="'+i.id+'">+</button></span></div>').join(''):'<p>Your basket is empty.</p>';
  $('totals').innerHTML='<div class="line"><span>Subtotal</span><b>'+fmt(t.sub)+'</b></div><div class="line"><span>Delivery</span><b>'+(t.fee?fmt(t.fee):'Free')+'</b></div><div class="line"><span>Total</span><b>'+fmt(t.total)+'</b></div>'+(settings.freeDeliveryOver?'<p class="msg">Free delivery over '+fmt(settings.freeDeliveryOver)+'</p>':'');
  $('placeBtn').textContent=stripe?'Pay securely by card':'Place order';
@@ -129,7 +128,7 @@ $('checkout').addEventListener('submit',async e=>{e.preventDefault();const msg=$
  }catch(err){msg.className='msg err';msg.textContent=err.message}});
 async function load(){const r=await fetch('/api/products');const j=await r.json();products=j.products;settings=j.settings;stripe=j.stripeEnabled;
  $('shopInfo').textContent=settings.address+' · WhatsApp '+settings.whatsapp;
- $('footer').innerHTML='<b>'+esc(settings.shopName)+'</b><br>'+esc(settings.address)+'<br>WhatsApp '+esc(settings.whatsapp);
+ $('footer').innerHTML=esc(settings.address)+'<br>WhatsApp '+esc(settings.whatsapp); if(settings.freeDeliveryOver)$('infoStrip').textContent='Free delivery over '+fmt(settings.freeDeliveryOver)+' · Collection in Blackburn · WhatsApp '+settings.whatsapp;
  $('payNote').textContent=stripe?'Secure card payment by Stripe at checkout.':'Card payment is being set up — orders can be placed now and paid on collection / as arranged with the shop.';
  render();
  const q=new URLSearchParams(location.search);
