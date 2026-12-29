@@ -19,9 +19,6 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.heroCopy{align-items:center;text-align:center;padding:28px 20px 8px}.heroCollage{padding:12px}}
 .wrap{max-width:1180px;margin:auto;padding:18px 12px 110px}
 .sectionTitle{font-size:20px;font-weight:800;color:#065f46;margin:18px 2px 10px}
-.featured{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}.featured::-webkit-scrollbar{display:none}
-.feat{flex:0 0 168px;background:#fff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(6,63,46,.10)}
-.feat img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block}.feat .in{padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.feat h3{margin:0;font-size:14px}.feat .price{font-size:16px}.feat .add{margin-top:2px;width:auto;padding:7px 12px;font-size:13px;border-radius:10px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.tools input{flex:1;min-width:0;padding:14px 18px;border-radius:999px;border:2px solid #d9e8df;background:#fff;font-size:16px;outline:none}
 .tools input:focus{border-color:#0f766e}
 .cats{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
@@ -69,7 +66,6 @@ footer b{color:#5eead4;letter-spacing:.05em}
 </section></div>
 <main class="wrap">
  <div class="infoStrip" id="infoStrip">Free delivery over £75 · Collection in Blackburn · WhatsApp 07876 357106</div>
- <h2 class="sectionTitle">Featured pieces</h2><div class="featured" id="featured"></div>
  <h2 class="sectionTitle">Shop by category</h2>
  <div class="tools"><input id="search" type="search" placeholder="Search gifts, crockery, clothing…"></div>
  <nav class="cats" id="cats"></nav>
@@ -101,9 +97,8 @@ const $=id=>document.getElementById(id),fmt=n=>'£'+Number(n||0).toFixed(2),esc=
 const save=()=>localStorage.setItem('pcp-basket',JSON.stringify(basket));
 function lines(){return Object.entries(basket).map(([id,qty])=>{const p=products.find(x=>x.id===id);return p?{...p,qty}:null}).filter(Boolean)}
 function totals(){const ls=lines(),sub=ls.reduce((s,i)=>s+i.price*i.qty,0),count=ls.reduce((s,i)=>s+i.qty,0);const fee=$('fulfilment').value==='collection'||sub>=Number(settings.freeDeliveryOver||0)||sub===0?0:Number(settings.deliveryFee||0);return{ls,sub,count,fee,total:sub+fee}}
-function renderFeatured(){const f=products.filter(p=>p.featured);const list=(f.length?f:products.slice(0,5));$('featured').innerHTML=list.map(p=>'<article class="feat"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"><div class="in"><h3>'+esc(p.name)+'</h3><span class="price">'+fmt(p.price)+'</span><button class="add" data-add="'+p.id+'">Add to basket</button></div></article>').join('')}
 function renderCats(){const cats=['All',...new Set(products.map(p=>p.category))];$('cats').innerHTML=cats.map(c=>'<button class="'+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')}
-function render(){renderFeatured();renderCats();const q=$('search').value.toLowerCase();const list=products.filter(p=>(cat==='All'||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q)));
+function render(){renderCats();const q=$('search').value.toLowerCase();const list=products.filter(p=>(cat==='All'||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q)));
  $('grid').innerHTML=list.length?list.map(p=>'<article class="card"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"><div class="in"><span class="cat">'+esc(p.category)+'</span><h3>'+esc(p.name)+'</h3><span class="price">'+fmt(p.price)+'</span><button class="view" data-view="'+p.id+'">View</button><button class="add" data-add="'+p.id+'">Add to basket</button></div></article>').join(''):'<p>No products found.</p>';renderBasket()}
 function renderBasket(){const t=totals();$('bCount').textContent=t.count;$('mTotal').textContent=fmt(t.total);
  $('lines').innerHTML=t.ls.length?t.ls.map(i=>'<div class="line"><span>'+esc(i.name)+'<br><b>'+fmt(i.price*i.qty)+'</b></span><span class="qty"><button data-dec="'+i.id+'">−</button> '+i.qty+' <button data-inc="'+i.id+'">+</button></span></div>').join(''):'<p>Your basket is empty.</p>';
