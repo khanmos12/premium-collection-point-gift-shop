@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium Collection Point UK — Gift Shop</title>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7f1e5;color:#17233f}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:50;background:#0d1b3e;color:#f5d67b;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px}
+.top b{font-size:15px;letter-spacing:.02em}.basketBtn{background:#7a1226;color:#fff;border:1px solid #f5d67b;border-radius:999px;padding:9px 14px;font-weight:700}
+.hero{background:#0d1b3e}.hero img{width:100%;display:block;max-height:520px;object-fit:cover;object-position:center}
+.heroBar{background:linear-gradient(90deg,#0d1b3e,#14532d);color:#fff;text-align:center;padding:14px}
+.heroBar h1{margin:0;font-size:clamp(22px,5vw,40px);color:#f5d67b}.heroBar p{margin:6px 0 0;font-family:Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:16px 12px 110px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.tools input{flex:1;min-width:0;padding:13px;border-radius:999px;border:1px solid #d8c9a3;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}.cats button{white-space:nowrap;border-radius:999px;border:1px solid #b9974f;background:#fff;padding:10px 16px}.cats button.on{background:#0d1b3e;color:#f5d67b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e4d6b8;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(60,40,0,.08);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee}.card .in{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:17px}.cat{font-family:Arial,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#7a1226}
+.price{font-size:20px;font-weight:700;color:#14532d}.add{margin-top:auto;background:#7a1226;color:#fff;border:0;border-radius:999px;padding:12px;font-weight:700;width:100%}
+.view{background:#fff;border:1px solid #b9974f;border-radius:999px;padding:10px;width:100%}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.35);max-height:92dvh;overflow-y:auto;transform:translateY(105%);transition:transform .25s;padding:18px 16px 30px}
+.drawer.open{transform:none}.drawer h2{margin:0 40px 8px 0}.close{float:right;width:40px;height:40px;border-radius:50%;border:1px solid #ccc;background:#f7f1e5;font-size:18px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee;font-family:Arial,sans-serif}
+.qty button{width:34px;height:34px;border-radius:50%}.form{display:grid;gap:9px;margin-top:14px;font-family:Arial,sans-serif}
+.form input,.form textarea,.form select{width:100%;padding:13px;border:1px solid #ccc;border-radius:12px;font-size:16px}
+.place{background:#14532d;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:17px;width:100%}
+.msg{font-family:Arial,sans-serif}.err{color:#b00020}.ok{color:#14532d}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none;align-items:flex-end}.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px}.sheet img{width:100%;max-height:52dvh;object-fit:cover;border-radius:16px}
+footer{background:#0d1b3e;color:#f5d67b;text-align:center;padding:26px 14px;font-family:Arial,sans-serif}
+.mobileBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none}.mobileBar button{width:100%;background:#7a1226;color:#fff;border:2px solid #f5d67b;border-radius:999px;padding:16px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:15px}.mobileBar{display:block}.top b{font-size:13px}}
+@media(min-width:900px){.drawer{left:auto;width:480px;top:0;bottom:0;border-radius:0;transform:translateX(105%)}.drawer.open{transform:none}.modal{align-items:center;justify-content:center}.sheet{max-width:720px;border-radius:22px}}
+</style></head><body>
+<header class="top"><b>PREMIUM COLLECTION POINT UK · GIFT SHOP</b><button class="basketBtn" id="basketBtn">Basket · <span id="bCount">0</span> · <span id="bTotal">£0.00</span></button></header>
+<section class="hero"><img src="/images/banner.jpg" alt="Premium Collection Point UK Gift Shop — Home Décor, Gifts, Crockery, Kitchenware, 100 Bolton Road, Blackburn"></section>
+<section class="heroBar"><h1>Premium gifts, crockery & home décor</h1><p id="shopInfo">100 Bolton Road, Blackburn BB2 3PZ · WhatsApp 07876 357106</p></section>
+<main class="wrap">
+ <div class="tools"><input id="search" type="search" placeholder="Search gifts, crockery, clothing…"></div>
+ <nav class="cats" id="cats"></nav>
+ <div class="grid" id="grid"><p>Loading products…</p></div>
+ <p class="msg" id="payNote"></p>
+</main>
+<footer id="footer"></footer>
+<div class="mobileBar"><button id="mobileBasket">View basket · <span id="mTotal">£0.00</span></button></div>
+
+<div class="modal" id="modal"><div class="sheet"><button class="close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<aside class="drawer" id="drawer"><button class="close" id="drawerClose">✕</button><h2>Your basket</h2>
+ <div id="lines"></div><div id="totals"></div>
+ <form class="form" id="checkout">
+  <label>Collection or delivery?<select id="fulfilment"><option value="delivery">Delivery</option><option value="collection">Collection from shop</option></select></label>
+  <input id="name" placeholder="Your name" autocomplete="name" required>
+  <input id="phone" placeholder="Phone / WhatsApp number" autocomplete="tel" required>
+  <input id="email" type="email" placeholder="Email (for payment receipt)" autocomplete="email">
+  <textarea id="address" placeholder="Delivery address incl. postcode" rows="2"></textarea>
+  <textarea id="notes" placeholder="Notes (gift message, colour choice…)" rows="2"></textarea>
+  <button class="place" type="submit" id="placeBtn">Checkout</button>
+  <p class="msg" id="msg"></p>
+ </form>
+</aside>
+<script>
+let products=[],settings={},basket={},cat='All',stripe=false;
+try{basket=JSON.parse(localStorage.getItem('pcp-basket')||'{}')}catch(e){}
+const $=id=>document.getElementById(id),fmt=n=>'£'+Number(n||0).toFixed(2),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>localStorage.setItem('pcp-basket',JSON.stringify(basket));
+function lines(){return Object.entries(basket).map(([id,qty])=>{const p=products.find(x=>x.id===id);return p?{...p,qty}:null}).filter(Boolean)}
+function totals(){const ls=lines(),sub=ls.reduce((s,i)=>s+i.price*i.qty,0),count=ls.reduce((s,i)=>s+i.qty,0);const fee=$('fulfilment').value==='collection'||sub>=Number(settings.freeDeliveryOver||0)||sub===0?0:Number(settings.deliveryFee||0);return{ls,sub,count,fee,total:sub+fee}}
+function renderCats(){const cats=['All',...new Set(products.map(p=>p.category))];$('cats').innerHTML=cats.map(c=>'<button class="'+(c===cat?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')}
+function render(){renderCats();const q=$('search').value.toLowerCase();const list=products.filter(p=>(cat==='All'||p.category===cat)&&(!q||(p.name+' '+p.category+' '+p.description).toLowerCase().includes(q)));
+ $('grid').innerHTML=list.length?list.map(p=>'<article class="card"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"><div class="in"><span class="cat">'+esc(p.category)+'</span><h3>'+esc(p.name)+'</h3><span class="price">'+fmt(p.price)+'</span><button class="view" data-view="'+p.id+'">View</button><button class="add" data-add="'+p.id+'">Add to basket</button></div></article>').join(''):'<p>No products found.</p>';renderBasket()}
+function renderBasket(){const t=totals();$('bCount').textContent=t.count;$('bTotal').textContent=fmt(t.total);$('mTotal').textContent=fmt(t.total);
+ $('lines').innerHTML=t.ls.length?t.ls.map(i=>'<div class="line"><span>'+esc(i.name)+'<br><b>'+fmt(i.price*i.qty)+'</b></span><span class="qty"><button data-dec="'+i.id+'">−</button> '+i.qty+' <button data-inc="'+i.id+'">+</button></span></div>').join(''):'<p>Your basket is empty.</p>';
+ $('totals').innerHTML='<div class="line"><span>Subtotal</span><b>'+fmt(t.sub)+'</b></div><div class="line"><span>Delivery</span><b>'+(t.fee?fmt(t.fee):'Free')+'</b></div><div class="line"><span>Total</span><b>'+fmt(t.total)+'</b></div>'+(settings.freeDeliveryOver?'<p class="msg">Free delivery over '+fmt(settings.freeDeliveryOver)+'</p>':'');
+ $('placeBtn').textContent=stripe?'Pay securely by card':'Place order';
+ $('address').style.display=$('fulfilment').value==='collection'?'none':'block';}
+function openDrawer(){$('drawer').classList.add('open');renderBasket()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add],[data-inc]'),d=e.target.closest('[data-dec]'),v=e.target.closest('[data-view]'),c=e.target.closest('[data-cat]');
+ if(a){const id=a.dataset.add||a.dataset.inc;basket[id]=(basket[id]||0)+1;save();renderBasket()}
+ if(d){const id=d.dataset.dec;basket[id]--;if(basket[id]<=0)delete basket[id];save();renderBasket()}
+ if(c){cat=c.dataset.cat;render()}
+ if(v){const p=products.find(x=>x.id===v.dataset.view);$('modalBody').innerHTML='<img src="'+esc(p.image)+'"><span class="cat">'+esc(p.category)+'</span><h2>'+esc(p.name)+'</h2><p>'+esc(p.description)+'</p><p class="price">'+fmt(p.price)+'</p><button class="add" data-add="'+p.id+'">Add to basket</button>';$('modal').classList.add('open')}});
+$('search').addEventListener('input',render);$('fulfilment').addEventListener('change',renderBasket);
+$('basketBtn').onclick=openDrawer;$('mobileBasket').onclick=openDrawer;$('drawerClose').onclick=()=>$('drawer').classList.remove('open');$('modalClose').onclick=()=>$('modal').classList.remove('open');
+$('checkout').addEventListener('submit',async e=>{e.preventDefault();const msg=$('msg');msg.className='msg';msg.textContent='Placing order…';
+ const body={items:lines().map(i=>({id:i.id,qty:i.qty})),fulfilment:$('fulfilment').value,notes:$('notes').value,customer:{name:$('name').value,phone:$('phone').value,email:$('email').value,address:$('address').value}};
+ try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Checkout failed');
+  if(j.checkoutUrl){location.href=j.checkoutUrl;return}
+  basket={};save();render();msg.className='msg ok';msg.innerHTML='Thank you! Order <b>'+esc(j.ref)+'</b> received — total '+fmt(j.total)+'.<br>'+esc(j.message||'');
+ }catch(err){msg.className='msg err';msg.textContent=err.message}});
+async function load(){const r=await fetch('/api/products');const j=await r.json();products=j.products;settings=j.settings;stripe=j.stripeEnabled;
+ $('shopInfo').textContent=settings.address+' · WhatsApp '+settings.whatsapp;
+ $('footer').innerHTML='<b>'+esc(settings.shopName)+'</b><br>'+esc(settings.address)+'<br>WhatsApp '+esc(settings.whatsapp);
+ $('payNote').textContent=stripe?'Secure card payment by Stripe at checkout.':'Card payment is being set up — orders can be placed now and paid on collection / as arranged with the shop.';
+ render();
+ const q=new URLSearchParams(location.search);
+ if(location.pathname==='/success'&&q.get('order')){const s=await(await fetch('/api/order-status?ref='+encodeURIComponent(q.get('order'))+'&session_id='+encodeURIComponent(q.get('session_id')||''))).json();basket={};save();render();openDrawer();$('msg').className='msg ok';$('msg').innerHTML='Payment '+(s.paymentStatus==='paid'?'received':'being confirmed')+'. Order <b>'+esc(s.ref)+'</b> — '+fmt(s.total)+'. Thank you!'}
+ if(location.pathname==='/cancel'){openDrawer();$('msg').className='msg err';$('msg').textContent='Payment cancelled — your basket is still here if you want to try again.'}}
+load();
+</script></body></html>

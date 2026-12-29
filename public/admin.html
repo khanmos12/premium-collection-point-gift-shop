@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gift Shop Admin</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f1e5;color:#17233f}.wrap{max-width:980px;margin:auto;padding:16px 12px 60px}
+h1{font-family:Georgia,serif;color:#0d1b3e}.card{background:#fff;border:1px solid #e4d6b8;border-radius:16px;padding:16px;margin:14px 0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:5px 0 10px;font-size:16px}
+button{background:#7a1226;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer}.ghost{background:#fff;color:#17233f;border:1px solid #b9974f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.prod{border:1px solid #eee;border-radius:14px;padding:10px}.prod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+label{font-weight:700;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}.msg{color:#14532d}.err{color:#b00020}img.preview{max-width:180px;border-radius:12px;display:block;margin:8px 0}
+</style></head><body><div class="wrap"><h1>Premium Collection Point — Admin</h1>
+<div class="card" id="loginCard"><label>Admin password</label><input type="password" id="pw" autocomplete="current-password"><button id="login">Log in</button><p class="err" id="loginMsg"></p></div>
+<div id="panel" style="display:none">
+ <div class="card"><h2>Shop settings</h2>
+  <label>Shop name</label><input id="sName"><label>WhatsApp</label><input id="sWhats"><label>Address</label><input id="sAddr">
+  <label>Delivery fee (£)</label><input id="sFee" type="number" step="0.01"><label>Free delivery over (£)</label><input id="sFree" type="number" step="0.01">
+  <button id="saveSettings">Save settings</button> <span class="msg" id="settingsMsg"></span><p id="stripeNote"></p></div>
+ <div class="card"><h2 id="formTitle">Add product</h2><input type="hidden" id="pId">
+  <label>Photo</label><input type="file" id="pFile" accept="image/jpeg,image/png,image/webp,image/gif"><img class="preview" id="pPreview"><input type="hidden" id="pImage">
+  <label>Name</label><input id="pName"><label>Price (£) — demo prices are seeded, edit to real prices</label><input id="pPrice" type="number" step="0.01">
+  <label>Category</label><select id="pCat"><option>Home Décor</option><option>Gifts</option><option>Crockery</option><option>Kitchenware</option><option>Clothing</option></select>
+  <label>Description</label><textarea id="pDesc" rows="3"></textarea><label>Stock</label><input id="pStock" type="number">
+  <label><input type="checkbox" id="pAvail" checked style="width:auto"> Available</label>
+  <label><input type="checkbox" id="pFeat" style="width:auto"> Featured</label><br><br>
+  <div class="row"><button id="saveProduct">Save product</button><button class="ghost" id="clearForm">Clear / new</button></div><p class="msg" id="prodMsg"></p></div>
+ <div class="card"><h2>Products</h2><div class="grid" id="products"></div></div>
+ <div class="card"><h2>Orders</h2><div id="orders"></div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>'£'+Number(n||0).toFixed(2),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=null;
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});const j=await r.json();if(!r.ok)throw new Error(j.error||'Failed');return j}
+$('login').onclick=async()=>{try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});await load()}catch(e){$('loginMsg').textContent=e.message}};
+async function load(){data=await api('/api/admin/data');$('loginCard').style.display='none';$('panel').style.display='block';
+ const s=data.settings;$('sName').value=s.shopName;$('sWhats').value=s.whatsapp;$('sAddr').value=s.address;$('sFee').value=s.deliveryFee;$('sFree').value=s.freeDeliveryOver;
+ $('stripeNote').textContent=data.stripeEnabled?'Stripe card payments: ON':'Stripe card payments: OFF — set STRIPE_SECRET_KEY on the server to enable. Checkout currently falls back to pay on collection / bank transfer.';
+ renderProducts();renderOrders()}
+function renderProducts(){$('products').innerHTML=data.products.map(p=>'<div class="prod"><img src="'+esc(p.image)+'"><b>'+esc(p.name)+'</b><br>'+esc(p.category)+' · '+fmt(p.price)+'<br>Stock '+p.stock+(p.available?'':' · hidden')+'<br><br><button class="ghost" data-edit="'+p.id+'">Edit</button> <button data-del="'+p.id+'">Delete</button></div>').join('')}
+function renderOrders(){$('orders').innerHTML=data.orders.length?data.orders.map(o=>'<div class="prod" style="margin:8px 0"><b>'+esc(o.ref)+'</b> · '+fmt(o.total)+' · '+esc(o.status)+' · payment: '+esc(o.paymentStatus)+' ('+esc(o.paymentMethod)+')<br>'+esc(o.customer.name)+' · '+esc(o.customer.phone)+'<br>'+o.items.map(i=>esc(i.name)+' × '+i.qty).join(', ')+'<br>'+esc(o.fulfilment)+' '+esc(o.customer.address||'')+'<br><select data-order="'+esc(o.ref)+'">'+['new','paid','preparing','ready','dispatched','completed','cancelled'].map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join(''):'<p>No orders yet.</p>'}
+document.addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
+ if(ed){const p=data.products.find(x=>x.id===ed.dataset.edit);$('pId').value=p.id;$('pName').value=p.name;$('pPrice').value=p.price;$('pCat').value=p.category;$('pDesc').value=p.description;$('pStock').value=p.stock;$('pAvail').checked=p.available;$('pFeat').checked=p.featured;$('pImage').value=p.image;$('pPreview').src=p.image;$('formTitle').textContent='Edit: '+p.name;scrollTo({top:0,behavior:'smooth'})}
+ if(del&&confirm('Delete this product?')){await api('/api/admin/products/'+del.dataset.del,{method:'DELETE'});await load()}});
+document.addEventListener('change',async e=>{const o=e.target.closest('[data-order]');if(o){await api('/api/admin/orders/'+o.dataset.order,{method:'POST',body:JSON.stringify({status:o.value})});await load()}});
+$('pFile').onchange=()=>{const f=$('pFile').files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const j=await api('/api/admin/upload',{method:'POST',body:JSON.stringify({dataUrl:r.result})});$('pImage').value=j.url;$('pPreview').src=j.url;$('prodMsg').textContent='Photo uploaded.'}catch(e){$('prodMsg').textContent=e.message}};r.readAsDataURL(f)};
+$('clearForm').onclick=()=>{['pId','pName','pPrice','pDesc','pStock','pImage'].forEach(id=>$(id).value='');$('pPreview').src='';$('formTitle').textContent='Add product'};
+$('saveProduct').onclick=async()=>{try{await api('/api/admin/products',{method:'POST',body:JSON.stringify({id:$('pId').value,name:$('pName').value,price:$('pPrice').value,category:$('pCat').value,description:$('pDesc').value,stock:$('pStock').value,available:$('pAvail').checked,featured:$('pFeat').checked,image:$('pImage').value})});$('prodMsg').textContent='Saved.';await load()}catch(e){$('prodMsg').textContent=e.message}};
+$('saveSettings').onclick=async()=>{await api('/api/admin/settings',{method:'POST',body:JSON.stringify({shopName:$('sName').value,whatsapp:$('sWhats').value,address:$('sAddr').value,deliveryFee:$('sFee').value,freeDeliveryOver:$('sFree').value})});$('settingsMsg').textContent='Saved.'};
+load().catch(()=>{});
+</script></body></html>
